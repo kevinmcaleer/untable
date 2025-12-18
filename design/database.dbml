@@ -1,0 +1,35 @@
+// Untable Database Schema
+// This schema tracks user-created databases, tables, and columns
+
+Table user_databases {
+  id integer [pk, increment]
+  name varchar(255) [not null, unique]
+  description text
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+}
+
+Table user_tables {
+  id integer [pk, increment]
+  database_id integer [ref: > user_databases.id, not null]
+  name varchar(255) [not null]
+  created_at timestamp [default: `now()`]
+  updated_at timestamp
+
+  indexes {
+    (database_id, name) [unique]
+  }
+}
+
+Table user_columns {
+  id integer [pk, increment]
+  table_id integer [ref: > user_tables.id, not null]
+  name varchar(255) [not null]
+  data_type varchar(50) [not null, note: 'text, number, date, boolean']
+  position integer [not null]
+  created_at timestamp [default: `now()`]
+
+  indexes {
+    (table_id, name) [unique]
+  }
+}

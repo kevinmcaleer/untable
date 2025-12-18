@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}{{ database.name }} - Untable{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('databases.list_databases') }}">Databases</a></li>
+        <li class="breadcrumb-item active">{{ database.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1>{{ database.name }}</h1>
+        {% if database.description %}
+        <p class="text-muted">{{ database.description }}</p>
+        {% endif %}
+    </div>
+    <div>
+        <a href="{{ url_for('databases.edit_database', database_id=database.id) }}" class="btn btn-outline-secondary">Edit</a>
+        <a href="{{ url_for('tables.create_table', database_id=database.id) }}" class="btn btn-primary">Create Table</a>
+    </div>
+</div>
+
+<h2>Tables</h2>
+
+{% if database.tables %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Columns</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for table in database.tables %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('tables.view_table', database_id=database.id, table_id=table.id) }}">
+                        {{ table.name }}
+                    </a>
+                </td>
+                <td>{{ table.columns|length }}</td>
+                <td>{{ table.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <a href="{{ url_for('tables.edit_table', database_id=database.id, table_id=table.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <form action="{{ url_for('tables.delete_table', database_id=database.id, table_id=table.id) }}" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this table?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No tables yet. <a href="{{ url_for('tables.create_table', database_id=database.id) }}">Create your first table</a>.
+</div>
+{% endif %}
+{% endblock %}

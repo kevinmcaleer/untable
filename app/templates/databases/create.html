@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Create Database - Untable{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('databases.list_databases') }}">Databases</a></li>
+        <li class="breadcrumb-item active">Create</li>
+    </ol>
+</nav>
+
+<h1>Create Database</h1>
+
+<form method="post" class="mt-4" style="max-width: 500px;">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" required autofocus>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Create Database</button>
+    <a href="{{ url_for('databases.list_databases') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ table.name }} - Untable{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('databases.list_databases') }}">Databases</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('databases.view_database', database_id=database.id) }}">{{ database.name }}</a></li>
+        <li class="breadcrumb-item active">{{ table.name }}</li>
+    </ol>
+</nav>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>{{ table.name }}</h1>
+    <div>
+        <a href="{{ url_for('tables.edit_table', database_id=database.id, table_id=table.id) }}" class="btn btn-outline-secondary">Edit Table</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h5 class="mb-0">Columns</h5>
+            </div>
+            <div class="card-body">
+                {% if columns %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for column in columns %}
+                            <tr>
+                                <td>{{ column.position + 1 }}</td>
+                                <td>{{ column.name }}</td>
+                                <td><span class="badge bg-secondary">{{ column.data_type }}</span></td>
+                                <td>
+                                    <form action="{{ url_for('tables.delete_column', database_id=database.id, table_id=table.id, column_id=column.id) }}" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this column?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted mb-0">No columns defined yet. Add columns using the form.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Add Column</h5>
+            </div>
+            <div class="card-body">
+                <form action="{{ url_for('tables.add_column', database_id=database.id, table_id=table.id) }}" method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Column Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="data_type" class="form-label">Data Type</label>
+                        <select class="form-select" id="data_type" name="data_type">
+                            <option value="text">Text</option>
+                            <option value="number">Number</option>
+                            <option value="date">Date</option>
+                            <option value="boolean">Boolean</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Add Column</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

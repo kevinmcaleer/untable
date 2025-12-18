@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Edit {{ database.name }} - Untable{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('databases.list_databases') }}">Databases</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('databases.view_database', database_id=database.id) }}">{{ database.name }}</a></li>
+        <li class="breadcrumb-item active">Edit</li>
+    </ol>
+</nav>
+
+<h1>Edit Database</h1>
+
+<form method="post" class="mt-4" style="max-width: 500px;">
+    <div class="mb-3">
+        <label for="name" class="form-label">Name</label>
+        <input type="text" class="form-control" id="name" name="name" value="{{ database.name }}" required autofocus>
+    </div>
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3">{{ database.description or '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="{{ url_for('databases.view_database', database_id=database.id) }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

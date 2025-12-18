@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Databases - Untable{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Databases</h1>
+    <a href="{{ url_for('databases.create_database') }}" class="btn btn-primary">Create Database</a>
+</div>
+
+{% if databases %}
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Tables</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for database in databases %}
+            <tr>
+                <td>
+                    <a href="{{ url_for('databases.view_database', database_id=database.id) }}">
+                        {{ database.name }}
+                    </a>
+                </td>
+                <td>{{ database.description or '-' }}</td>
+                <td>{{ database.tables|length }}</td>
+                <td>{{ database.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <a href="{{ url_for('databases.edit_database', database_id=database.id) }}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                    <form action="{{ url_for('databases.delete_database', database_id=database.id) }}" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this database and all its tables?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="alert alert-info">
+    No databases yet. <a href="{{ url_for('databases.create_database') }}">Create your first database</a>.
+</div>
+{% endif %}
+{% endblock %}
